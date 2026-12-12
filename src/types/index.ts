@@ -69,7 +69,7 @@ export interface BankPartnerItem {
 }
 
 export interface SocialLinkItem {
-  id: 'instagram' | 'facebook' | 'linkedin' | 'youtube';
+  id: 'instagram' | 'facebook' | 'threads';
   label: string;
   url: string;
   enabled: boolean;

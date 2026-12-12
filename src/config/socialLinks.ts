@@ -1,10 +1,14 @@
 import type { SocialLinkItem } from '@/types';
 
+/**
+ * Footer social channels (WhatsApp is rendered alongside these in Footer.tsx).
+ * Populate `facebook` and `threads` profile URLs once supplied.
+ */
 export const socialLinksConfig: SocialLinkItem[] = [
   {
     id: 'instagram',
     label: 'Instagram',
-    url: '',
+    url: 'https://www.instagram.com/krishnafinance_net?gwpx=MXRoN3l0a3RocmN5OQ==',
     enabled: true,
   },
   {
@@ -14,14 +18,8 @@ export const socialLinksConfig: SocialLinkItem[] = [
     enabled: true,
   },
   {
-    id: 'youtube',
-    label: 'YouTube',
-    url: '',
-    enabled: true,
-  },
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
+    id: 'threads',
+    label: 'Threads',
     url: '',
     enabled: true,
   },
