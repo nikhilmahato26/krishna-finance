@@ -174,26 +174,31 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
         </div>
 
         {hasMultiple && (
-          <div
-            className="flex items-center justify-center gap-2 mt-4"
-            role="tablist"
-            aria-label="Select testimonial"
-          >
-            {testimonials.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === activeIndex}
-                aria-label={`View review by ${item.name}`}
-                onClick={() => setActiveIndex(idx)}
-                className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                  idx === activeIndex
-                    ? 'w-6 bg-[#00875F]'
-                    : 'w-2.5 bg-slate-300 hover:bg-slate-400'
-                }`}
-              />
-            ))}
+          <div className="mt-4 flex flex-col items-center gap-2">
+            <div
+              className="flex flex-wrap items-center justify-center gap-1.5 max-w-xs"
+              role="tablist"
+              aria-label="Select testimonial"
+            >
+              {testimonials.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeIndex}
+                  aria-label={`View review by ${item.name}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    idx === activeIndex
+                      ? 'w-5 bg-[#00875F]'
+                      : 'w-2 bg-slate-300 hover:bg-slate-400'
+                  }`}
+                />
+              ))}
+            </div>
+            <p className="text-[11px] font-semibold text-[#667085] tabular-nums">
+              {activeIndex + 1} / {testimonials.length}
+            </p>
           </div>
         )}
       </div>

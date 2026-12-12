@@ -74,6 +74,11 @@ export const ReviewsPage: React.FC = () => {
                             />
                           ))}
                         </div>
+                        {item.location && (
+                          <p className="text-[11.5px] font-medium text-[#667085] mt-0.5">
+                            {item.location}
+                          </p>
+                        )}
                       </div>
                     </div>
                     <blockquote className="text-sm leading-relaxed text-[#475467]">
