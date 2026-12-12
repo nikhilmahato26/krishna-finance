@@ -1,8 +1,9 @@
 import React from 'react';
-import { MessageSquareQuote, ShieldCheck, Star } from 'lucide-react';
+import { ShieldCheck, Star } from 'lucide-react';
 import { getPublishedTestimonials } from '@/config/testimonials';
 import { PageHeader } from '@/components/common/PageHeader';
 import { SEO } from '@/components/common/SEO';
+import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
 import { BankPartnersSection } from '@/components/sections/BankPartnersSection';
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon';
 import { buildDefaultWhatsAppMessage, buildWhatsAppUrl } from '@/utils/whatsapp';
@@ -15,7 +16,7 @@ export const ReviewsPage: React.FC = () => {
     <>
       <SEO
         title="Customer Reviews | Krishna Finance Junagadh"
-        description="Read verified customer experiences and review Krishna Finance's loan facilitation services in Junagadh, Gujarat."
+        description="Read customer experiences and reviews for Krishna Finance's loan facilitation services in Junagadh, Gujarat."
         keywords={['Krishna Finance reviews', 'Junagadh loan consultant reviews']}
         path="/reviews"
         breadcrumbs={[
@@ -31,10 +32,19 @@ export const ReviewsPage: React.FC = () => {
         breadcrumbs={[{ label: 'Reviews' }]}
       />
 
+      <section className="py-12 sm:py-16 bg-[#F5F8FA]/60 border-b border-slate-200/70">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <TestimonialsSection heading="Featured Client Reviews" />
+        </div>
+      </section>
+
       <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {testimonials.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div>
+            <h2 className="font-heading text-2xl font-extrabold text-[#002B36] text-center mb-8">
+              All Client Feedback
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {testimonials.map((item) => (
                 <article
                   key={item.id}
@@ -44,14 +54,14 @@ export const ReviewsPage: React.FC = () => {
                     <div className="flex items-center gap-3.5 mb-4">
                       <div
                         aria-hidden="true"
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#002B36] text-[#00CFC1] font-heading font-bold"
+                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#002B36] to-[#00875F] text-white font-heading font-bold"
                       >
                         {item.initials}
                       </div>
                       <div>
-                        <h2 className="font-heading text-base font-bold text-[#002B36]">
+                        <h3 className="font-heading text-base font-bold text-[#002B36]">
                           {item.name}
-                        </h2>
+                        </h3>
                         <div
                           className="flex items-center gap-0.5 mt-0.5"
                           aria-label={`${item.rating} out of 5 stars`}
@@ -73,36 +83,30 @@ export const ReviewsPage: React.FC = () => {
                 </article>
               ))}
             </div>
-          ) : (
-            <div className="max-w-3xl mx-auto rounded-2xl border border-slate-200 bg-[#F5F8FA] p-8 text-center space-y-4">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8F8F3] text-[#00875F]">
-                <MessageSquareQuote className="w-7 h-7" aria-hidden="true" />
-              </span>
-              <h2 className="font-heading text-2xl font-extrabold text-[#002B36]">
-                Verified Reviews Pending Confirmation
-              </h2>
-              <p className="text-sm sm:text-base text-[#475467] leading-relaxed">
-                Krishna Finance publishes client testimonials only after
-                verifying their authenticity and receiving direct permission
-                from the client. We never fabricate reviews or display stock
-                portraits as customer profiles.
-              </p>
-              <div className="pt-2">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#00875F] hover:bg-[#006E4D] text-white font-semibold text-sm px-6 py-3 transition-colors"
-                >
-                  <WhatsAppIcon className="w-4 h-4" />
-                  <span>Share Your Experience on WhatsApp</span>
-                </a>
-              </div>
-            </div>
-          )}
+          </div>
 
           <div className="pt-8 border-t border-slate-200">
             <BankPartnersSection />
+          </div>
+
+          <div className="rounded-2xl bg-[#002B36] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h2 className="font-heading text-xl font-bold">
+                Worked with Krishna Finance recently?
+              </h2>
+              <p className="text-sm text-slate-300 mt-1">
+                Share your feedback directly with our Junagadh team on WhatsApp.
+              </p>
+            </div>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#00875F] hover:bg-[#006E4D] text-white font-semibold text-sm px-6 py-3 shrink-0 transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>Share Your Feedback</span>
+            </a>
           </div>
 
           <div className="rounded-xl bg-[#E8F8F3] border border-[#00875F]/20 p-5 flex items-start gap-3">

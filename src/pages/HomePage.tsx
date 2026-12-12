@@ -73,23 +73,38 @@ export const HomePage: React.FC = () => {
       {/* 6. Direct DSA Partnership Banner + Ideal For Professions */}
       <DSAPartnershipBanner />
 
-      {/* 7. Customer Reviews + Banking & NBFC Partners */}
+      {/* 7. Desktop Side-by-Side Customer Reviews + Banking Partners */}
       <section
         aria-label="Customer Reviews and Banking Partners"
-        className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#F5F8FA]/70"
+        className="hidden lg:block py-12 px-4 sm:px-6 lg:px-8 bg-[#F5F8FA]/70"
       >
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-5">
-            <TestimonialsSection />
+        <div className="max-w-7xl mx-auto grid grid-cols-12 gap-8 items-stretch">
+          <div className="col-span-5">
+            <TestimonialsSection heading="Customer Reviews" />
           </div>
-          <div className="lg:col-span-7">
+          <div className="col-span-7">
             <BankPartnersSection />
           </div>
         </div>
       </section>
 
+      {/* 7b. Mobile Order: Banking Partners -> Why Choose Us -> What Our Customers Say */}
+      <section
+        aria-label="Banking and NBFC Partners"
+        className="lg:hidden py-8 px-4 bg-[#F5F8FA]/70"
+      >
+        <BankPartnersSection />
+      </section>
+
       {/* 8. Why Choose Krishna Finance */}
       <WhyChooseUs />
+
+      <section
+        aria-label="Customer Testimonials"
+        className="lg:hidden py-8 px-4 bg-[#F5F8FA]/70 border-t border-slate-200/70"
+      >
+        <TestimonialsSection heading="What Our Customers Say" />
+      </section>
 
       {/* 9. Detailed Loan Services */}
       <LoanServicesSection />

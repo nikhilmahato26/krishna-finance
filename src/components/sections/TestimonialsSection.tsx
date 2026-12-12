@@ -1,9 +1,48 @@
 import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import { getPublishedTestimonials } from '@/config/testimonials';
 
-export const TestimonialsSection: React.FC = () => {
+const ReviewerAvatar: React.FC<{ initials: string; index: number }> = ({
+  initials,
+  index,
+}) => {
+  const accentPalette = ['#00875F', '#002B36', '#0B6E75'];
+  const bg = accentPalette[index % accentPalette.length];
+
+  return (
+    <div
+      aria-hidden="true"
+      className="relative h-14 w-14 shrink-0 rounded-full overflow-hidden border-2 border-[#00CFC1]/40 shadow-sm flex items-center justify-center"
+      style={{ backgroundColor: bg }}
+    >
+      <svg
+        viewBox="0 0 64 64"
+        className="w-full h-full"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle cx="32" cy="23" r="10.5" fill="#E8F8F3" fillOpacity="0.92" />
+        <path
+          d="M14 56C14 44.954 22.059 36 32 36C41.941 36 50 44.954 50 56"
+          fill="#E8F8F3"
+          fillOpacity="0.92"
+        />
+      </svg>
+      <span className="sr-only">{initials}</span>
+    </div>
+  );
+};
+
+interface TestimonialsSectionProps {
+  heading?: string;
+  subtitle?: string;
+}
+
+export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
+  heading = 'What Our Customers Say',
+  subtitle = 'Real Experiences. Real Satisfaction.',
+}) => {
   const testimonials = getPublishedTestimonials();
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -46,49 +85,51 @@ export const TestimonialsSection: React.FC = () => {
         <div className="flex items-center justify-center gap-3">
           <span className="hidden sm:block h-[2px] w-8 bg-gradient-to-r from-transparent to-[#00875F]" />
           <h2 className="font-heading text-2xl sm:text-[26px] font-extrabold text-[#002B36]">
-            What Our Customers Say
+            {heading}
           </h2>
           <span className="hidden sm:block h-[2px] w-8 bg-gradient-to-l from-transparent to-[#00875F]" />
         </div>
-        <p className="text-sm text-[#667085] mt-1">
-          Real Experiences. Real Satisfaction.
-        </p>
+        <p className="text-sm text-[#667085] mt-1">{subtitle}</p>
       </div>
 
       <div
-        className="relative flex-1 flex flex-col justify-between"
+        className="relative flex-1 flex flex-col justify-center"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        <div className="relative flex items-center gap-2">
+        <div className="relative flex items-center gap-2 sm:gap-3">
           {hasMultiple && (
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous customer review"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-[#002B36] hover:bg-[#E8F8F3] hover:text-[#00875F] transition-colors shadow-xs cursor-pointer"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-[#002B36] hover:bg-[#E8F8F3] hover:text-[#00875F] hover:border-[#00875F]/40 transition-colors shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00875F]"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
           )}
 
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <AnimatePresence mode="wait">
               <motion.article
                 key={active.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.25 }}
-                className="rounded-2xl bg-white border border-slate-200 shadow-card p-6"
+                initial={{ opacity: 0, x: 10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -10 }}
+                transition={{ duration: 0.22 }}
+                aria-live="polite"
+                className="relative rounded-2xl bg-white border border-slate-200 shadow-card p-5 sm:p-6"
               >
+                <Quote
+                  className="absolute top-4 right-5 w-7 h-7 text-[#E8F8F3] fill-[#E8F8F3]"
+                  aria-hidden="true"
+                />
+
                 <div className="flex items-center gap-3.5 mb-3.5">
-                  <div
-                    aria-hidden="true"
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#002B36] to-[#00875F] text-white font-heading font-bold text-base shadow-xs"
-                  >
-                    {active.initials}
-                  </div>
+                  <ReviewerAvatar
+                    initials={active.initials}
+                    index={activeIndex}
+                  />
                   <div>
                     <h3 className="font-heading font-bold text-base text-[#002B36]">
                       {active.name}
@@ -105,8 +146,14 @@ export const TestimonialsSection: React.FC = () => {
                         />
                       ))}
                     </div>
+                    {active.location && (
+                      <p className="text-[11px] font-medium text-[#667085] mt-0.5">
+                        {active.location}
+                      </p>
+                    )}
                   </div>
                 </div>
+
                 <blockquote className="text-sm sm:text-[15px] leading-relaxed text-[#475467]">
                   “{active.review}”
                 </blockquote>
@@ -119,7 +166,7 @@ export const TestimonialsSection: React.FC = () => {
               type="button"
               onClick={handleNext}
               aria-label="Next customer review"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-[#002B36] hover:bg-[#E8F8F3] hover:text-[#00875F] transition-colors shadow-xs cursor-pointer"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-[#002B36] hover:bg-[#E8F8F3] hover:text-[#00875F] hover:border-[#00875F]/40 transition-colors shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00875F]"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
