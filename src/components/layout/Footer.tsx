@@ -8,33 +8,79 @@ import { BrandLogo } from '@/components/common/BrandLogo';
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon';
 import { buildDefaultWhatsAppMessage, buildWhatsAppUrl } from '@/utils/whatsapp';
 
+const SocialBadgeIcon: React.FC<{ id: string }> = ({ id }) => {
+  switch (id) {
+    case 'instagram':
+      return (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+          <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
+        </svg>
+      );
+    case 'facebook':
+      return (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+        </svg>
+      );
+    case 'youtube':
+      return (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+          <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45A2.75 2.75 0 0 0 2.42 7.19 28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.94c1.71.45 7.64.45 7.64.45s5.93 0 7.64-.45a2.75 2.75 0 0 0 1.94-1.94A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81ZM10 15V9l5.2 3-5.2 3Z" />
+        </svg>
+      );
+    case 'linkedin':
+      return (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+          <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+};
+
+const socialColors: Record<string, string> = {
+  instagram: 'bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF]',
+  facebook: 'bg-[#1877F2]',
+  youtube: 'bg-[#FF0000]',
+  linkedin: 'bg-[#0A66C2]',
+};
+
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
   const enabledSocials = getEnabledSocialLinks();
-  const leftColLoans = loanProducts.slice(0, 5);
-  const rightColLoans = loanProducts.slice(5);
+  const leftColLoans = loanProducts.slice(0, 6);
+  const rightColLoans = loanProducts.slice(6);
+  const whatsappUrl = buildWhatsAppUrl(buildDefaultWhatsAppMessage());
 
   return (
     <footer className="bg-gradient-to-b from-[#002B36] to-[#001E29] text-slate-200 pb-20 lg:pb-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
+        {/* Top Footer Brand + Prominent WhatsApp Number Pill (matching mobile reference) */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-white/10">
+          <Link to="/" aria-label="Krishna Finance Home" className="inline-block">
+            <BrandLogo variant="dark" />
+          </Link>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#00875F] hover:bg-[#006E4D] text-white font-bold text-sm px-5 py-2.5 shadow-md transition-colors tabular-nums self-start sm:self-auto"
+          >
+            <WhatsAppIcon className="w-5 h-5 shrink-0" />
+            <span>{businessConfig.phoneDisplay}</span>
+          </a>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/10">
-          {/* Column 1: Brand */}
+          {/* Column 1: Description */}
           <div className="lg:col-span-3 space-y-4">
-            <Link to="/" aria-label="Krishna Finance Home" className="inline-block">
-              <BrandLogo variant="dark" />
-            </Link>
+            <h3 className="font-heading text-base font-bold text-white">
+              About Krishna Finance
+            </h3>
             <p className="text-sm leading-relaxed text-slate-300">
               {businessConfig.description}
             </p>
-            <a
-              href={buildWhatsAppUrl(buildDefaultWhatsAppMessage())}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#00875F] hover:bg-[#006E4D] text-white text-xs font-semibold px-4 py-2 transition-colors"
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>Chat on WhatsApp</span>
-            </a>
           </div>
 
           {/* Column 2: Quick Links */}
@@ -58,7 +104,7 @@ export const Footer: React.FC = () => {
                     className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#00CFC1] transition-colors"
                   >
                     <span className="text-[#00CFC1]" aria-hidden="true">
-                      •
+                      ›
                     </span>
                     <span>{link.label}</span>
                   </Link>
@@ -72,7 +118,7 @@ export const Footer: React.FC = () => {
             <h3 className="font-heading text-base font-bold text-white mb-4">
               Loan Services
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
               <ul className="space-y-2.5">
                 {leftColLoans.map((loan) => (
                   <li key={loan.id}>
@@ -81,7 +127,7 @@ export const Footer: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#00CFC1] transition-colors"
                     >
                       <span className="text-[#00CFC1]" aria-hidden="true">
-                        •
+                        ›
                       </span>
                       <span>{loan.shortName}</span>
                     </Link>
@@ -96,7 +142,7 @@ export const Footer: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#00CFC1] transition-colors"
                     >
                       <span className="text-[#00CFC1]" aria-hidden="true">
-                        •
+                        ›
                       </span>
                       <span>{loan.shortName}</span>
                     </Link>
@@ -162,27 +208,53 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Footer */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
-          <div className="flex flex-wrap items-center gap-4">
-            {enabledSocials.length > 0 && (
-              <div className="flex items-center gap-2.5" aria-label="Social Media Links">
-                {enabledSocials.map((social) => (
-                  <a
-                    key={social.id}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 hover:bg-[#00875F] text-white text-xs font-bold transition-colors"
-                  >
-                    {social.label.slice(0, 2).toUpperCase()}
-                  </a>
-                ))}
-              </div>
-            )}
-            <p>© {currentYear} {businessConfig.name}. All Rights Reserved.</p>
+        {/* Bottom Bar: Social Icons + Legal Links + Copyright */}
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Krishna Finance WhatsApp"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white hover:scale-105 transition-transform shadow-sm"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+            </a>
+
+            {enabledSocials.map((social) => {
+              const hasRealUrl = social.url.trim().length > 0;
+              return hasRealUrl ? (
+                <a
+                  key={social.id}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-white hover:scale-105 transition-transform shadow-sm ${
+                    socialColors[social.id] ?? 'bg-white/15'
+                  }`}
+                >
+                  <SocialBadgeIcon id={social.id} />
+                </a>
+              ) : (
+                <Link
+                  key={social.id}
+                  to="/contact"
+                  aria-label={`${social.label} — Contact Krishna Finance`}
+                  title={`${social.label} profile coming soon`}
+                  className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-white hover:scale-105 transition-transform shadow-sm ${
+                    socialColors[social.id] ?? 'bg-white/15'
+                  }`}
+                >
+                  <SocialBadgeIcon id={social.id} />
+                </Link>
+              );
+            })}
           </div>
+
+          <p className="text-center">
+            © {currentYear} {businessConfig.name}. All Rights Reserved.
+          </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 text-slate-300">
             <Link to="/privacy-policy" className="hover:text-[#00CFC1] transition-colors">

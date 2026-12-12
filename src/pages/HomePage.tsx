@@ -38,22 +38,28 @@ export const HomePage: React.FC = () => {
         structuredDataType="home"
       />
 
-      {/* 2. Premium Hero Section */}
+      {/* 2. Premium Hero Section (Desktop 3-col + Mobile 2-col + integrated 4-stat bar) */}
       <HeroSection />
 
-      {/* 3. Quick Loan Category Navigation */}
-      <LoanCategoryNavigation />
+      {/* 3. Desktop Quick Loan Category Navigation Strip */}
+      <LoanCategoryNavigation variant="desktop-strip" />
 
-      {/* 4. Loan Application Form + Interactive EMI Calculator */}
+      {/* 4. Loan Application Form + Mobile Loan Services Grid + EMI Calculator */}
       <section
         aria-label="Loan Enquiry and EMI Calculator"
-        className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#F5F8FA]/60"
+        className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#F5F8FA]/60"
       >
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-5">
               <LoanApplicationForm />
             </div>
+
+            {/* Mobile compact 11-tile Our Loan Services grid right between Apply & EMI Calculator */}
+            <div className="lg:hidden -mx-4">
+              <LoanCategoryNavigation variant="mobile-grid" />
+            </div>
+
             <div className="lg:col-span-7">
               <EMICalculator />
             </div>
@@ -61,15 +67,15 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Business Statistics (or Verified Service Highlights) */}
+      {/* 5. Desktop 4-Column Business Statistics Strip */}
       <StatisticsSection />
 
-      {/* 6. Direct DSA Partnership Banner */}
+      {/* 6. Direct DSA Partnership Banner + Ideal For Professions */}
       <DSAPartnershipBanner />
 
       {/* 7. Customer Reviews + Banking & NBFC Partners */}
       <section
-        aria-label="Customer Reviews and Lending Institutions"
+        aria-label="Customer Reviews and Banking Partners"
         className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#F5F8FA]/70"
       >
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -82,14 +88,14 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 8. About Krishna Finance */}
-      <AboutSection />
+      {/* 8. Why Choose Krishna Finance */}
+      <WhyChooseUs />
 
       {/* 9. Detailed Loan Services */}
       <LoanServicesSection />
 
-      {/* 10. Why Choose Krishna Finance */}
-      <WhyChooseUs />
+      {/* 10. About Krishna Finance */}
+      <AboutSection />
 
       {/* 11. Loan Enquiry Process */}
       <LoanProcessSection />

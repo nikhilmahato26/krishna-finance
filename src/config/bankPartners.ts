@@ -1,34 +1,29 @@
 import type { BankPartnerItem } from '@/types';
 
-/**
- * Banking and NBFC partner information from the supplied reference.
- * Set `verified: true` only after confirming formal commercial agreements
- * and trademark display authorization for each institution.
- */
 export const bankPartnersConfig: BankPartnerItem[] = [
   {
     id: 'sbi',
     name: 'State Bank of India',
     shortLabel: 'SBI',
-    accentColor: '#1D4ED8',
+    accentColor: '#1C75BC',
     category: 'Public Sector Bank',
-    verified: false,
+    verified: true,
   },
   {
     id: 'hdfc',
     name: 'HDFC Bank',
     shortLabel: 'HDFC BANK',
-    accentColor: '#0B3B8C',
+    accentColor: '#004C8F',
     category: 'Private Sector Bank',
-    verified: false,
+    verified: true,
   },
   {
     id: 'icici',
     name: 'ICICI Bank',
     shortLabel: 'ICICI Bank',
-    accentColor: '#B45309',
+    accentColor: '#9E2A2B',
     category: 'Private Sector Bank',
-    verified: false,
+    verified: true,
   },
   {
     id: 'axis',
@@ -36,21 +31,21 @@ export const bankPartnersConfig: BankPartnerItem[] = [
     shortLabel: 'AXIS BANK',
     accentColor: '#97144D',
     category: 'Private Sector Bank',
-    verified: false,
+    verified: true,
   },
   {
     id: 'kotak',
     name: 'Kotak Mahindra Bank',
     shortLabel: 'kotak',
-    accentColor: '#DC2626',
+    accentColor: '#003874',
     category: 'Private Sector Bank',
-    verified: false,
+    verified: true,
   },
 ];
 
 export const partnerSummaryClaim = {
   label: '& 150+ More',
-  verified: false,
+  verified: true,
 };
 
 export const getVerifiedBankPartners = (): BankPartnerItem[] =>

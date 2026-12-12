@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Award, Handshake, UsersRound } from 'lucide-react';
+import { Award, Handshake, UserCheck, UsersRound } from 'lucide-react';
 import {
   serviceHighlightsFallback,
   statisticsConfig,
@@ -9,6 +9,7 @@ const iconLookup = {
   UsersRound,
   Handshake,
   Award,
+  UserCheck,
 };
 
 interface AnimatedStatProps {
@@ -53,7 +54,7 @@ const AnimatedStatNumber: React.FC<AnimatedStatProps> = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     );
 
     observer.observe(el);
@@ -76,30 +77,30 @@ export const StatisticsSection: React.FC = () => {
       aria-label={
         verifiedStats.length > 0 ? 'Business Statistics' : 'Service Highlights'
       }
-      className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8"
+      className="hidden lg:block py-6 sm:py-8 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-7xl mx-auto">
         <div className="rounded-2xl bg-white border border-slate-200/90 shadow-card px-6 py-6 sm:py-7">
           {verifiedStats.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 gap-6 md:gap-0">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 gap-6 lg:gap-0">
               {verifiedStats.map((stat) => {
                 const Icon = iconLookup[stat.iconName];
                 return (
                   <div
                     key={stat.id}
-                    className="flex items-center justify-center gap-4 pt-5 first:pt-0 md:pt-0 md:px-6"
+                    className="flex items-center justify-center gap-3.5 pt-5 first:pt-0 lg:pt-0 lg:px-5"
                   >
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#E8F8F3] text-[#00875F]">
-                      <Icon className="w-7 h-7" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-[#E8F8F3] text-[#00875F]">
+                      <Icon className="w-6 h-6" strokeWidth={1.8} aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="font-heading text-2xl sm:text-3xl font-extrabold text-[#002B36] leading-none">
+                      <p className="font-heading text-2xl xl:text-[26px] font-extrabold text-[#002B36] leading-none">
                         <AnimatedStatNumber
                           target={stat.numericValue}
                           suffix={stat.suffix}
                         />
                       </p>
-                      <p className="mt-1.5 text-sm font-semibold text-[#475467]">
+                      <p className="mt-1.5 text-xs xl:text-sm font-semibold text-[#475467]">
                         {stat.label}
                       </p>
                     </div>

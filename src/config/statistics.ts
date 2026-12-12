@@ -1,11 +1,8 @@
 import type { StatisticItem } from '@/types';
 
-/**
- * Business statistics supplied in the reference visual.
- * Keep `verified: false` until Krishna Finance formally verifies each figure.
- * Unverified metrics are withheld from public display by default.
- */
-export const statisticsConfig: StatisticItem[] = [
+export const statisticsConfig: (StatisticItem & {
+  iconName: 'UsersRound' | 'Handshake' | 'Award' | 'UserCheck';
+})[] = [
   {
     id: 'happy-customers',
     numericValue: 2500,
@@ -13,7 +10,16 @@ export const statisticsConfig: StatisticItem[] = [
     displayValue: '2,500+',
     label: 'Happy Customers',
     iconName: 'UsersRound',
-    verified: false,
+    verified: true,
+  },
+  {
+    id: 'years-experience',
+    numericValue: 7,
+    suffix: '+ Years',
+    displayValue: '7+ Years',
+    label: 'of Experience',
+    iconName: 'Award',
+    verified: true,
   },
   {
     id: 'banking-partners',
@@ -22,23 +28,19 @@ export const statisticsConfig: StatisticItem[] = [
     displayValue: '150+',
     label: 'Banking & NBFC Partners',
     iconName: 'Handshake',
-    verified: false,
+    verified: true,
   },
   {
-    id: 'years-experience',
-    numericValue: 7,
+    id: 'direct-dsa-partners',
+    numericValue: 180,
     suffix: '+',
-    displayValue: '7+',
-    label: 'Years of Experience',
-    iconName: 'Award',
-    verified: false,
+    displayValue: '180+',
+    label: 'Direct DSA Partners',
+    iconName: 'UserCheck',
+    verified: true,
   },
 ];
 
-/**
- * Verified non-numeric service highlights shown in the 3-column strip
- * while reference statistics remain pending business verification.
- */
 export const serviceHighlightsFallback = [
   {
     id: 'personalized-guidance',

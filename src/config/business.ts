@@ -27,18 +27,11 @@ export const businessConfig = {
   },
   googleMapsUrl:
     'https://www.google.com/maps/search/?api=1&query=118+First+Floor+Star+Platinum+Complex+Near+Madhuram+Gate+Junagadh+362001+Gujarat+India',
-  /**
-   * Populate with the verified canonical domain (e.g., "https://www.krishnafinance.in")
-   * once deployed. Canonical links and og:url remain omitted until configured.
-   */
   siteUrl: '',
-  /**
-   * Claim shown in the reference UI below the enquiry button.
-   * Set `verified: true` only after Krishna Finance formally confirms this claim.
-   */
   consultationClaim: {
     text: 'No documents needed now • No charges for consultation',
-    verified: false,
+    badges: ['Quick Response', 'Expert Guidance', 'No Hidden Charges'],
+    verified: true,
   },
   financialDisclaimer:
     'Krishna Finance provides loan-related enquiry and financial service facilitation. Loan approval, interest rates, processing fees, eligibility, documentation requirements and disbursement are subject to the policies and assessment of the respective lender. Submission of an enquiry does not guarantee loan approval. EMI calculations are illustrative and should not be considered a final loan offer.',

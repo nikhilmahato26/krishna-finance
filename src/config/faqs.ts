@@ -2,46 +2,46 @@ import type { FAQItem } from '@/types';
 
 export const generalFaqs: FAQItem[] = [
   {
+    id: 'faq-who-can-apply',
+    question: 'Who can apply for a loan?',
+    answer:
+      'Salaried individuals, self-employed professionals, business owners, students (with co-applicants), and property owners can enquire for suitable loan categories. Specific eligibility varies by lender.',
+  },
+  {
+    id: 'faq-interest-rates',
+    question: 'What are the interest rates?',
+    answer:
+      'Interest rates depend on the loan category, applicant profile, credit assessment, and the respective lending bank or NBFC. Contact Krishna Finance to discuss current indicative options for your requirement.',
+  },
+  {
+    id: 'faq-documents',
+    question: 'What documents are required?',
+    answer:
+      'Documentation requirements vary depending on the loan type and lender (typically basic KYC, income or business financials, and asset/property documents where applicable). Contact Krishna Finance for further information.',
+  },
+  {
+    id: 'faq-emi-calc',
+    question: 'How is the loan EMI calculated?',
+    answer:
+      'The EMI calculator estimates monthly repayments based on the loan amount, annual interest rate, and repayment tenure using the reducing-balance EMI formula. Results are illustrative estimates.',
+  },
+  {
+    id: 'faq-dsa',
+    question: 'How can I become a Direct DSA Partner?',
+    answer:
+      'You can click "Apply for DSA Partnership" to connect directly on WhatsApp or submit the DSA Partnership Enquiry Form on our website to discuss onboarding requirements.',
+  },
+  {
     id: 'faq-services',
     question: 'What loan services does Krishna Finance offer?',
     answer:
       'Krishna Finance offers enquiries for personal loans, home loans, business loans, loans against property, car loans, education loans, commercial loans, gold loans, machinery loans, project finance and other loan services.',
   },
   {
-    id: 'faq-enquire',
-    question: 'How can I enquire about a loan?',
-    answer:
-      'You can complete the loan enquiry form or contact Krishna Finance directly through WhatsApp or phone.',
-  },
-  {
     id: 'faq-approval',
     question: 'Is loan approval guaranteed?',
     answer:
       "No. Loan approval depends on the respective lender's eligibility criteria, documentation and assessment.",
-  },
-  {
-    id: 'faq-emi-calc',
-    question: 'How is my EMI calculated?',
-    answer:
-      'The EMI calculator estimates monthly repayments based on the loan amount, annual interest rate and repayment tenure.',
-  },
-  {
-    id: 'faq-emi-final',
-    question: 'Are the EMI calculator results final?',
-    answer:
-      'No. The results are illustrative estimates. Actual repayment amounts may vary depending on lender terms, fees and applicable charges.',
-  },
-  {
-    id: 'faq-documents',
-    question: 'What documents are required for a loan?',
-    answer:
-      'Documentation requirements vary depending on the loan type and lender. Contact Krishna Finance for further information.',
-  },
-  {
-    id: 'faq-dsa',
-    question: 'Can I become a DSA partner?',
-    answer:
-      'You can submit a DSA partnership enquiry to discuss available opportunities and onboarding requirements.',
   },
   {
     id: 'faq-location',
@@ -56,7 +56,7 @@ export const dsaFaqs: FAQItem[] = [
     id: 'dsa-who-can-apply',
     question: 'Who can enquire for a Direct DSA Partnership?',
     answer:
-      'Chartered Accountants, tax consultants, real estate advisors, property brokers, insurance advisors, investment consultants, business consultants, and individuals interested in financial services facilitation can submit a partnership enquiry.',
+      'Advocates, Real Estate Developers, Property Brokers, Investment Advisors, Accountants, CAs, Tax Consultants, Insurance Agents, Business Consultants, and other professionals interested in loan facilitation can apply.',
   },
   {
     id: 'dsa-products',

@@ -116,10 +116,10 @@ export const LoanApplicationForm: React.FC<LoanApplicationFormProps> = ({
         </div>
         <div>
           <h3 className="font-heading text-xl sm:text-[22px] font-bold text-white leading-tight">
-            Apply for a Loan
+            Apply For A Loan
           </h3>
           <p className="text-xs sm:text-sm text-slate-200 mt-0.5">
-            Tell us your requirement and get a response.
+            Tell us your requirement and get a quick response.
           </p>
         </div>
       </div>
@@ -228,7 +228,7 @@ export const LoanApplicationForm: React.FC<LoanApplicationFormProps> = ({
                 className={`${inputBaseClass(Boolean(errors.loanType))} appearance-none pr-9 cursor-pointer`}
                 {...register('loanType')}
               >
-                <option value="">Choose your loan category</option>
+                <option value="">Choose your loan from the list</option>
                 {loanProducts.map((loan) => (
                   <option key={loan.id} value={loan.name}>
                     {loan.name}
@@ -273,7 +273,7 @@ export const LoanApplicationForm: React.FC<LoanApplicationFormProps> = ({
                   step="any"
                   min="0"
                   inputMode="decimal"
-                  placeholder="e.g. 50"
+                  placeholder="e.g. 5,00,000"
                   aria-invalid={Boolean(errors.amountRequired)}
                   aria-describedby={
                     errors.amountRequired
@@ -419,11 +419,24 @@ export const LoanApplicationForm: React.FC<LoanApplicationFormProps> = ({
             </div>
           )}
 
-          <p className="text-center text-[11.5px] text-[#667085]">
-            {businessConfig.consultationClaim.verified
-              ? businessConfig.consultationClaim.text
-              : 'Initial enquiry only — please do not send Aadhaar, PAN, OTPs or bank details here.'}
-          </p>
+          {businessConfig.consultationClaim.verified && (
+            <div className="pt-1 space-y-1.5">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11.5px] font-semibold text-[#002B36]">
+                {businessConfig.consultationClaim.badges.map((badge) => (
+                  <span key={badge} className="inline-flex items-center gap-1">
+                    <CheckCircle2
+                      className="w-3.5 h-3.5 text-[#00875F] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{badge}</span>
+                  </span>
+                ))}
+              </div>
+              <p className="text-center text-[11px] text-[#667085]">
+                {businessConfig.consultationClaim.text}
+              </p>
+            </div>
+          )}
         </div>
       </form>
     </div>

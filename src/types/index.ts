@@ -44,7 +44,7 @@ export interface StatisticItem {
   suffix: string;
   displayValue: string;
   label: string;
-  iconName: 'UsersRound' | 'Handshake' | 'Award';
+  iconName: 'UsersRound' | 'Handshake' | 'Award' | 'UserCheck';
   verified: boolean;
 }
 
