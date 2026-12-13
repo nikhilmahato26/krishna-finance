@@ -43,7 +43,7 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-[74px] items-center justify-between gap-2 xl:gap-4">
+        <div className="flex h-[76px] sm:h-[82px] xl:h-[86px] items-center justify-between gap-2 xl:gap-4">
           {/* Brand Logo */}
           <Link
             to="/"
@@ -56,7 +56,7 @@ export const Navbar: React.FC = () => {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-3.5 xl:gap-7"
+            className="hidden lg:flex items-center gap-3 xl:gap-6"
           >
             <Link to="/" className={linkClass(pathname === '/')}>
               Home

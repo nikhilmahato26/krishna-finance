@@ -2,7 +2,7 @@ import type { SocialLinkItem } from '@/types';
 
 /**
  * Footer social channels (WhatsApp is rendered alongside these in Footer.tsx).
- * Populate `facebook` and `threads` profile URLs once supplied.
+ * Populate `facebook` profile URL once supplied.
  */
 export const socialLinksConfig: SocialLinkItem[] = [
   {
@@ -14,12 +14,6 @@ export const socialLinksConfig: SocialLinkItem[] = [
   {
     id: 'facebook',
     label: 'Facebook',
-    url: '',
-    enabled: true,
-  },
-  {
-    id: 'threads',
-    label: 'Threads',
     url: '',
     enabled: true,
   },

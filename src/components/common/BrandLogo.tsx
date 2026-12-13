@@ -14,8 +14,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const isDarkBg = variant === 'dark';
 
   const imgClass = compact
-    ? 'h-8 sm:h-9 w-auto object-contain block'
-    : 'h-9 sm:h-11 w-auto object-contain block';
+    ? 'h-9 sm:h-10 w-auto object-contain block'
+    : isDarkBg
+      ? 'h-10 sm:h-12 w-auto object-contain block'
+      : 'h-11 sm:h-12 xl:h-14 w-auto object-contain block';
 
   if (isDarkBg) {
     return (
