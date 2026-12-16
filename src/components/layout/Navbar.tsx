@@ -42,15 +42,18 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-[76px] sm:h-[82px] xl:h-[86px] items-center justify-between gap-2 xl:gap-4">
-          {/* Brand Logo */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-[44px_1fr_44px] md:flex h-[80px] min-[390px]:h-[86px] lg:h-[86px] items-center md:justify-between gap-2 xl:gap-4">
+          {/* Left spacer on mobile to mathematically center logo */}
+          <div className="w-11 md:hidden" aria-hidden="true" />
+
+          {/* Brand Logo (centered and large on mobile, left-aligned on md+) */}
           <Link
             to="/"
             aria-label="Krishna Finance - All-in-One Financial Services"
-            className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00875F] rounded-lg"
+            className="flex justify-center md:justify-start min-w-0 md:shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00875F] rounded-lg"
           >
-            <BrandLogo variant="light" />
+            <BrandLogo variant="light" mobileLargeCentered />
           </Link>
 
           {/* Desktop Navigation */}
@@ -147,11 +150,11 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right CTA & Mobile Menu Toggle */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center justify-end gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => navigateToLoanForm()}
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#00875F] hover:bg-[#006E4D] active:scale-[0.99] text-white font-semibold text-[13px] xl:text-sm px-4 xl:px-5 py-2.5 shadow-sm transition-all whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00CFC1] focus-visible:ring-offset-2"
+              className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#00875F] hover:bg-[#006E4D] active:scale-[0.99] text-white font-semibold text-[13px] xl:text-sm px-4 xl:px-5 py-2.5 shadow-sm transition-all whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00CFC1] focus-visible:ring-offset-2"
             >
               <WhatsAppIcon className="w-4 h-4 shrink-0" />
               <span>Apply for Loan</span>
