@@ -33,14 +33,13 @@ const socialColors: Record<string, string> = {
 };
 
 export const Footer: React.FC = () => {
-  const currentYear = new Date().getFullYear();
   const enabledSocials = getEnabledSocialLinks();
   const leftColLoans = loanProducts.slice(0, 6);
   const rightColLoans = loanProducts.slice(6);
   const whatsappUrl = buildWhatsAppUrl(buildDefaultWhatsAppMessage());
 
   return (
-    <footer className="bg-gradient-to-b from-[#002B36] to-[#001E29] text-slate-200 pb-20 lg:pb-0">
+    <footer className="bg-gradient-to-b from-[#002B36] to-[#001E29] text-slate-200 pb-28 lg:pb-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
         {/* Top Footer Brand + Prominent WhatsApp Number Pill (matching mobile reference) */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-white/10">
@@ -239,7 +238,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <p className="text-center">
-            © {currentYear} {businessConfig.name}. All Rights Reserved.
+            © {businessConfig.copyrightYear} {businessConfig.name}. All Rights Reserved.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 text-slate-300">

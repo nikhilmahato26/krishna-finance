@@ -41,7 +41,7 @@ export const Navbar: React.FC = () => {
     }`;
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+    <header className="sticky top-0 z-40 w-full bg-white border-b border-slate-200/90 shadow-sm">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="grid grid-cols-[44px_1fr_44px] md:flex h-[80px] min-[390px]:h-[86px] lg:h-[86px] items-center md:justify-between gap-2 xl:gap-4">
           {/* Left spacer on mobile to mathematically center logo */}

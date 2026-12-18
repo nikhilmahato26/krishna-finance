@@ -1,5 +1,6 @@
 export const businessConfig = {
   name: 'Krishna Finance',
+  copyrightYear: 2025,
   brandTagline: 'ALL-IN-ONE FINANCIAL SERVICES',
   marketingTagline: 'YOUR TRUSTED FINANCIAL PARTNER',
   businessType: 'Loan and Financial Services',
