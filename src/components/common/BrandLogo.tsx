@@ -29,8 +29,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         <img
           src={krishnaLogoImg}
           alt={`${businessConfig.name} — ${businessConfig.brandTagline}`}
-          width={925}
-          height={186}
+          width={1200}
+          height={216}
           className={imgClass}
         />
       </span>
@@ -42,8 +42,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <img
         src={krishnaLogoImg}
         alt={`${businessConfig.name} — ${businessConfig.brandTagline}`}
-        width={925}
-        height={186}
+        width={1200}
+        height={216}
         className={imgClass}
       />
     </span>
